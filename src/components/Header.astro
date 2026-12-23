@@ -1,0 +1,21 @@
+---
+import site from '../config/site';
+import { withBase } from '../utils/url';
+---
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href={withBase('/')}>
+      <img src={withBase('/app-icon.svg')} alt={`${site.name} 图标`} width="32" height="32" />
+      {site.name}
+      <span class="ver">v{site.version}</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href={withBase('/#features')}>功能</a>
+      <a href={withBase('/#simulator')}>PLC 模拟器</a>
+      <a href={withBase('/#platforms')}>跨平台</a>
+      <a href={withBase('/#faq')}>常见问题</a>
+      <a class="btn btn-primary btn-sm" href={withBase('/download/')}>免费下载</a>
+    </nav>
+  </div>
+</header>

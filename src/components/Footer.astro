@@ -1,0 +1,39 @@
+---
+import site from '../config/site';
+import { withBase } from '../utils/url';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href={withBase('/')}>
+          <img src={withBase('/app-icon.svg')} alt="" width="32" height="32" />
+          {site.name}
+        </a>
+        <p class="small" style="margin-top:12px">
+          {site.sloganEn}<br />
+          跨平台工控联调调试工具：Modbus 主站轮询、点位监控、从站模拟、网络与串口调试。
+        </p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href={withBase('/#features')}>三大功能模块</a>
+        <a href={withBase('/#simulator')}>PLC 模拟器</a>
+        <a href={withBase('/#platforms')}>跨平台支持</a>
+        <a href={withBase('/download/')}>下载安装</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href={site.releasesLatestUrl} target="_blank" rel="noopener">最新版本下载</a>
+        <a href={site.releasesUrl} target="_blank" rel="noopener">更新记录（GitHub Releases）</a>
+        <a href={site.issuesUrl} target="_blank" rel="noopener">问题反馈</a>
+        {site.supportEmail && <a href={`mailto:${site.supportEmail}`}>联系邮箱：{site.supportEmail}</a>}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © {year} {site.name} · 当前为免费版 · 串口调试仅桌面端可用 · macOS 安装包未签名，首次打开需在系统设置中允许
+    </div>
+  </div>
+</footer>

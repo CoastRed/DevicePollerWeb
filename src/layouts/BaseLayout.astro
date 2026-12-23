@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../config/site';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = 'DevicePoller 是面向工控与嵌入式工程师的跨平台联调调试工具：Modbus TCP/RTU 主站轮询与点位监控、PLC 从站模拟器、TCP/UDP 网络调试与 RS-232/RS-485 串口调试。Windows、Linux、macOS 桌面三端全功能，Android 手机与平板可现场随手调试。',
+  path = '/',
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = `${siteUrl}${withBase(path)}`;
+const ogImage = `${siteUrl}${withBase('/og-image.png')}`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/app-icon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: site.name,
+      softwareVersion: site.version,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Windows, Linux, macOS, Android',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+      downloadUrl: site.releasesLatestUrl,
+      description,
+    })} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

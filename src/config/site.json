@@ -1,0 +1,85 @@
+{
+  "name": "DevicePoller",
+  "sloganEn": "Poll your devices, hear them talk.",
+  "tagline": "跨平台工控联调调试工具",
+  "version": "0.1.0",
+  "repoUrl": "https://github.com/CoastRed/DevicePoller",
+  "releasesUrl": "https://github.com/CoastRed/DevicePoller/releases",
+  "releasesLatestUrl": "https://github.com/CoastRed/DevicePoller/releases/latest",
+  "issuesUrl": "https://github.com/CoastRed/DevicePoller/issues",
+  "supportEmail": "",
+  "downloads": [
+    {
+      "group": "桌面端",
+      "platform": "Windows",
+      "arch": "x64",
+      "kind": "安装包",
+      "file": "DevicePoller-win-x64-Setup.exe",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-win-x64-Setup.exe",
+      "desc": "按用户安装，无需管理员权限，创建桌面与开始菜单快捷方式"
+    },
+    {
+      "group": "桌面端",
+      "platform": "Windows",
+      "arch": "x64",
+      "kind": "绿色版",
+      "file": "DevicePoller-win-x64-Portable.zip",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-win-x64-Portable.zip",
+      "desc": "解压到任意目录直接运行，无需安装"
+    },
+    {
+      "group": "桌面端",
+      "platform": "Linux",
+      "arch": "x64",
+      "kind": "AppImage",
+      "file": "DevicePoller-linux-x64.AppImage",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-linux-x64.AppImage",
+      "desc": "chmod +x 赋予执行权限后直接运行"
+    },
+    {
+      "group": "桌面端",
+      "platform": "macOS",
+      "arch": "Apple Silicon (arm64)",
+      "kind": "安装包",
+      "file": "DevicePoller-osx-arm64-Setup.pkg",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-osx-arm64-Setup.pkg",
+      "desc": "未签名、未公证，首次打开需在系统设置中允许"
+    },
+    {
+      "group": "桌面端",
+      "platform": "macOS",
+      "arch": "Intel (x64)",
+      "kind": "安装包",
+      "file": "DevicePoller-osx-x64-Setup.pkg",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-osx-x64-Setup.pkg",
+      "desc": "未签名、未公证，首次打开需在系统设置中允许"
+    },
+    {
+      "group": "移动端与浏览器",
+      "platform": "Android",
+      "arch": "arm64 / arm（通用）",
+      "kind": "APK 直装",
+      "file": "DevicePoller-{version}-android.apk",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-android.apk",
+      "desc": "正式签名通用包，覆盖 64 位与 32 位工控平板，可直接侧载安装"
+    },
+    {
+      "group": "移动端与浏览器",
+      "platform": "Android",
+      "arch": "arm64 / arm（通用）",
+      "kind": "AAB",
+      "file": "DevicePoller-{version}-android.aab",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-android.aab",
+      "desc": "应用商店上传格式，与 APK 同一次构建产出"
+    },
+    {
+      "group": "移动端与浏览器",
+      "platform": "浏览器",
+      "arch": "WebAssembly",
+      "kind": "静态站点",
+      "file": "DevicePoller-{version}-browser.zip",
+      "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-browser.zip",
+      "desc": "解压到任意静态服务器即可访问；浏览器端无原生 TCP/UDP 与串口能力，通信调试分组隐藏"
+    }
+  ]
+}
