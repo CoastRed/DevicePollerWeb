@@ -1,0 +1,127 @@
+---
+import site from '../../config/site';
+import { absoluteRouteUrl, getRoute, routeHref, type Locale } from '../../config/routes';
+import { getFeatureCopy, type FeatureKey } from '../../content/features';
+import { getCommonCopy } from '../../i18n/common';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+
+interface Props {
+  locale?: Locale;
+  featureKey: FeatureKey;
+}
+
+const { locale = 'zh', featureKey } = Astro.props;
+const copy = getFeatureCopy(locale, featureKey);
+const common = getCommonCopy(locale).common;
+const route = getRoute(featureKey, locale);
+const homeRoute = getRoute('home', locale);
+const breadcrumbs = [
+  { name: common.homeLabel, url: absoluteRouteUrl(homeRoute) },
+  { name: copy.breadcrumb, url: absoluteRouteUrl(route) },
+];
+const breadcrumbLabel = locale === 'zh' ? '面包屑导航' : 'Breadcrumb';
+---
+
+<BaseLayout pageKey={featureKey} locale={locale} faq={copy.faqs} breadcrumbs={breadcrumbs}>
+  <section class="hero feature-hero">
+    <div class="wrap feature-hero-inner">
+      <nav class="breadcrumbs" aria-label={breadcrumbLabel}>
+        <a href={routeHref('home', locale)}>{common.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{copy.breadcrumb}</span>
+      </nav>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={routeHref('download', locale)}>{common.freeDownload}</a>
+        <a class="btn btn-ghost" href="#capabilities">{common.readMore}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.capabilitiesTitle}</h2>
+        <p>{copy.capabilitiesIntro}</p>
+      </div>
+      <div class="grid-3">
+        {copy.capabilities.map((capability) => (
+          <article class="card">
+            <h3>{capability.title}</h3>
+            <p class="muted">{capability.text}</p>
+          </article>
+        ))}
+      </div>
+      <figure class="shot feature-shot">
+        <img src={withBase(copy.screenshot)} alt={copy.screenshotAlt} width="2560" height="1549" loading="lazy" />
+        <figcaption>{copy.screenshotCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.workflowTitle}</h2>
+        <p>{copy.workflowIntro}</p>
+      </div>
+      <div class="steps">
+        {copy.workflow.map((step, index) => (
+          <div class="card">
+            <div class="step-num">{index + 1}</div>
+            <h3>{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="tint">
+    <div class="wrap">
+      <div class="card feature-notes">
+        <h2>{copy.notesTitle}</h2>
+        <ul>
+          {copy.notes.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+      <div class="section-head feature-faq-head">
+        <h2>{copy.faqTitle}</h2>
+      </div>
+      {copy.faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.relatedTitle}</h2>
+      </div>
+      <div class="grid-2">
+        {copy.related.map((key) => (
+          <a class="card related-card" href={routeHref(key, locale)}>
+            <h3>{getRoute(key, locale).title.split('—')[0].trim()}</h3>
+            <p class="muted">{getFeatureCopy(locale, key).lead}</p>
+            <span class="card-link">{common.readMore} →</span>
+          </a>
+        ))}
+      </div>
+      <div class="cta-band" style="margin-top:38px">
+        <h2>{copy.ctaTitle}</h2>
+        <p class="muted" style="max-width:660px;margin:0 auto">{copy.ctaText}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={routeHref('download', locale)}>{common.goDownload}</a>
+          <a class="btn btn-ghost" href={site.releasesUrl} target="_blank" rel="noopener">{common.viewReleases}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

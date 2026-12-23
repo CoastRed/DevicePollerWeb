@@ -3,59 +3,213 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../config/site';
+import {
+  absoluteAssetUrl,
+  absoluteRouteUrl,
+  getRoute,
+  locales,
+  routes,
+  type Locale,
+  type PageKey,
+} from '../config/routes';
+import type { FaqItem } from '../i18n/common';
 import { withBase } from '../utils/url';
 
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
 interface Props {
+  pageKey?: PageKey;
+  locale?: Locale;
   title?: string;
   description?: string;
-  path?: string;
+  image?: string;
+  faq?: readonly FaqItem[];
+  breadcrumbs?: readonly BreadcrumbItem[];
+  noindex?: boolean;
 }
 
 const {
-  title = `${site.name} — ${site.tagline}`,
-  description = 'DevicePoller 是面向工控与嵌入式工程师的跨平台联调调试工具：Modbus TCP/RTU 主站轮询与点位监控、PLC 从站模拟器、TCP/UDP 网络调试与 RS-232/RS-485 串口调试。Windows、Linux、macOS 桌面三端全功能，Android 手机与平板可现场随手调试。',
-  path = '/',
+  pageKey = 'home',
+  locale = 'zh',
+  title = getRoute(pageKey, locale).title,
+  description = getRoute(pageKey, locale).description,
+  image = getRoute(pageKey, locale).image,
+  faq = [],
+  breadcrumbs = [],
+  noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
-const canonical = `${siteUrl}${withBase(path)}`;
-const ogImage = `${siteUrl}${withBase('/og-image.png')}`;
----
+const route = getRoute(pageKey, locale);
+const canonical = absoluteRouteUrl(route);
+const imageUrl = absoluteAssetUrl(image);
+const homepageUrl = absoluteRouteUrl(getRoute('home', locale));
+const primaryImage = {
+  '@type': 'ImageObject',
+  url: imageUrl,
+  width: 1200,
+  height: 630,
+};
 
+const featureList = locale === 'zh'
+  ? [
+      'Modbus TCP/RTU 主站读写与周期轮询',
+      '多 PLC 点位集中监控与一键写入脚本',
+      'Modbus TCP/RTU PLC 从站模拟器',
+      'TCP Server、TCP Client 与 UDP 网络调试',
+      'RS-232/RS-485 串口调试与校验',
+    ]
+  : [
+      'Modbus TCP/RTU master read/write and cyclic polling',
+      'Centralized multi-PLC point monitoring and write scripts',
+      'Modbus TCP/RTU PLC slave simulator',
+      'TCP Server, TCP Client and UDP network debugging',
+      'RS-232/RS-485 serial debugging and checksums',
+    ];
+
+const websiteId = `${absoluteRouteUrl(routes.home.zh)}#website`;
+const softwareId = `${absoluteRouteUrl(routes.home.zh)}#software`;
+
+const jsonLdGraph: Record<string, unknown>[] = noindex ? [] : [
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: absoluteRouteUrl(routes.home.zh),
+    name: site.name,
+    inLanguage: ['zh-CN', 'en'],
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': softwareId,
+    name: site.name,
+    url: homepageUrl,
+    softwareVersion: site.version,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Windows, Linux, macOS, Android',
+    inLanguage: route.htmlLang,
+    isAccessibleForFree: true,
+    description,
+    downloadUrl: site.releasesLatestUrl,
+    featureList,
+    sameAs: [site.repoUrl],
+    screenshot: [
+      absoluteAssetUrl('/screenshots/plc-client.png'),
+      absoluteAssetUrl('/screenshots/simulator.png'),
+      absoluteAssetUrl('/screenshots/socket-session.png'),
+      absoluteAssetUrl('/screenshots/serial-debug.png'),
+    ],
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'CNY',
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: route.htmlLang,
+    dateModified: route.updatedAt,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': softwareId },
+    primaryImageOfPage: primaryImage,
+  },
+];
+
+if (!noindex && breadcrumbs.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: breadcrumbs.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  });
+}
+
+if (!noindex && faq.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: [...item.paragraphs, ...(item.code ? [item.code] : [])].join('\n\n'),
+      },
+    })),
+  });
+}
+
+const jsonLd = jsonLdGraph.length > 0
+  ? JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLdGraph }).replace(/</g, '\\u003c')
+  : '';
+
+const alternateRoutes = locales.map((item) => getRoute(pageKey, item));
+const defaultRoute = routes[pageKey].zh;
+const skipLabel = locale === 'zh' ? '跳到主要内容' : 'Skip to main content';
+const verification = {
+  google: site.verification?.google?.trim(),
+  bing: site.verification?.bing?.trim(),
+  baidu: site.verification?.baidu?.trim(),
+};
+
+---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={route.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+    <meta name="theme-color" content="#2563eb" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternateRoutes.map((alt) => (
+      <link rel="alternate" hreflang={alt.htmlLang} href={absoluteRouteUrl(alt)} />
+    ))}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={absoluteRouteUrl(defaultRoute)} />}
+    <link rel="alternate" type="application/xml" title="Sitemap" href={withBase('/sitemap.xml')} />
     <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
     <link rel="icon" type="image/svg+xml" href={withBase('/app-icon.svg')} />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={route.ogLocale} />
+    <meta property="og:locale:alternate" content={getRoute(pageKey, locale === 'zh' ? 'en' : 'zh').ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: site.name,
-      softwareVersion: site.version,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Windows, Linux, macOS, Android',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
-      downloadUrl: site.releasesLatestUrl,
-      description,
-    })} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={title} />
+
+    {verification.google && <meta name="google-site-verification" content={verification.google} />}
+    {verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
+    {verification.baidu && <meta name="baidu-site-verification" content={verification.baidu} />}
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
-    <Header />
-    <main>
+    <a class="skip-link" href="#main-content">{skipLabel}</a>
+    <Header locale={locale} pageKey={pageKey} />
+    <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

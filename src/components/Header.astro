@@ -1,21 +1,44 @@
 ---
 import site from '../config/site';
+import { getAlternateRoute, routeHref, type Locale, type PageKey } from '../config/routes';
+import { getCommonCopy } from '../i18n/common';
 import { withBase } from '../utils/url';
+
+interface Props {
+  locale?: Locale;
+  pageKey?: PageKey;
+}
+
+const { locale = 'zh', pageKey = 'home' } = Astro.props;
+const header = getCommonCopy(locale).header;
+const alternate = getAlternateRoute(pageKey, locale);
+const switchText = locale === 'zh' ? 'EN' : '中';
 ---
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href={withBase('/')}>
-      <img src={withBase('/app-icon.svg')} alt={`${site.name} 图标`} width="32" height="32" />
+    <a class="brand" href={routeHref('home', locale)} aria-label={`${site.name} v${site.version}`}>
+      <img src={withBase('/app-icon.svg')} alt={`${site.name} ${locale === 'zh' ? '图标' : 'icon'}`} width="32" height="32" />
       {site.name}
       <span class="ver">v{site.version}</span>
     </a>
-    <nav class="main-nav" aria-label="主导航">
-      <a href={withBase('/#features')}>功能</a>
-      <a href={withBase('/#simulator')}>PLC 模拟器</a>
-      <a href={withBase('/#platforms')}>跨平台</a>
-      <a href={withBase('/#faq')}>常见问题</a>
-      <a class="btn btn-primary btn-sm" href={withBase('/download/')}>免费下载</a>
+    <nav class="main-nav" aria-label={header.navLabel}>
+      <a class="nav-link" href={routeHref('home', locale, 'features')}>{header.navFeatures}</a>
+      <a class="nav-link" href={routeHref('home', locale, 'simulator')}>{header.navSimulator}</a>
+      <a class="nav-link" href={routeHref('home', locale, 'platforms')}>{header.navPlatforms}</a>
+      <a class="nav-link" href={routeHref('home', locale, 'faq')}>{header.navFaq}</a>
+      <a class="btn btn-primary btn-sm" href={routeHref('download', locale)}>{header.download}</a>
+      <a
+        class="lang-switch"
+        href={withBase(alternate.path)}
+        hreflang={alternate.htmlLang}
+        lang={alternate.htmlLang}
+        aria-label={`${header.switchLabel}: ${alternate.languageName}`}
+        title={header.switchLabel}
+      >
+        <span class="lang-full">{header.switchText}</span>
+        <span class="lang-short" aria-hidden="true">{switchText}</span>
+      </a>
     </nav>
   </div>
 </header>

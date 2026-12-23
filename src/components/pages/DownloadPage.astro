@@ -1,0 +1,101 @@
+---
+import site from '../../config/site';
+import { routeHref, type Locale } from '../../config/routes';
+import { getDownloadCopy } from '../../i18n/download';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'zh' } = Astro.props;
+const copy = getDownloadCopy(locale);
+const eyebrow = copy.eyebrow.replace('{version}', site.version);
+
+const localizeDownload = (item: (typeof site.downloads)[number]) => ({
+  ...item,
+  displayGroup: locale === 'zh' ? item.group : item.groupEn,
+  displayPlatform: locale === 'zh' ? item.platform : item.platformEn,
+  displayArch: locale === 'zh' ? item.arch : item.archEn,
+  displayKind: locale === 'zh' ? item.kind : item.kindEn,
+  displayDesc: locale === 'zh' ? item.desc : item.descEn,
+});
+
+const groups = site.downloads.map(localizeDownload).reduce((acc, item) => {
+  const found = acc.find((group) => group.name === item.displayGroup);
+  if (found) found.items.push(item);
+  else acc.push({ name: item.displayGroup, items: [item] });
+  return acc;
+}, [] as { name: string; items: ReturnType<typeof localizeDownload>[] }[]);
+---
+
+<BaseLayout pageKey="download" locale={locale}>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 style="font-size:clamp(28px,4vw,40px)">{copy.title}</h1>
+      <p class="lead" style="margin-top:14px">{copy.lead}</p>
+
+      <div class="table-scroll dl-table" style="margin-top:32px" role="region" aria-label={copy.tableAria}>
+        <table>
+          <thead>
+            <tr>
+              {copy.tableHead.map((heading) => <th>{heading}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((group) => (
+              <>
+                <tr class="group-row"><td colspan="5">{group.name}</td></tr>
+                {group.items.map((item) => (
+                  <tr>
+                    <td><strong>{item.displayPlatform}</strong><br /><span class="muted small">{item.displayArch}</span></td>
+                    <td>{item.displayKind}</td>
+                    <td class="mono">{item.file}</td>
+                    <td class="muted">{item.displayDesc}</td>
+                    <td>
+                      <a class="btn btn-primary btn-sm" href={item.url}>{copy.action}</a>
+                    </td>
+                  </tr>
+                ))}
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">
+        {copy.releasesPrefix}
+        <a href={site.releasesUrl} target="_blank" rel="noopener">{copy.releasesLink}</a>{copy.releasesSuffix}
+      </p>
+
+      <p class="notice"><span>{copy.iosNotice}</span></p>
+
+      <div class="grid-3" style="margin-top:36px">
+        {copy.cards.map((card) => (
+          <div class="card">
+            <h3>{card.title}</h3>
+            <ul>
+              {card.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <h3>{copy.dataTitle}</h3>
+        <p class="muted">
+          {copy.dataPrefix}
+          {copy.dataPaths.map((item, index) => (
+            <>{index > 0 && (locale === 'zh' ? '；' : '; ')}{item.label}{locale === 'zh' ? '：' : ': '}<span class="mono">{item.value}</span></>
+          ))}
+          {copy.dataSuffix}
+        </p>
+      </div>
+
+      <p style="margin-top:28px">
+        <a class="btn btn-ghost" href={routeHref('home', locale, 'faq')}>{copy.faq}</a>
+        <a class="btn btn-ghost" href={site.issuesUrl} target="_blank" rel="noopener">{copy.issues}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

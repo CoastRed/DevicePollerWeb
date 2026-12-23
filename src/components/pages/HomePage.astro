@@ -1,0 +1,292 @@
+---
+import site from '../../config/site';
+import { routeHref, type Locale } from '../../config/routes';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getHomeCopy, type DownloadKey } from '../../i18n/home';
+import { withBase } from '../../utils/url';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'zh' } = Astro.props;
+const copy = getHomeCopy(locale);
+const heroEyebrow = copy.hero.eyebrow.replace('{version}', site.version);
+const ctaHeading = copy.cta.heading.replace('{version}', site.version);
+
+const downloads: Record<DownloadKey, (typeof site.downloads)[number] | undefined> = {
+  winInstaller: site.downloads.find((d) => d.platform === 'Windows' && d.kind === '安装包'),
+  winPortable: site.downloads.find((d) => d.platform === 'Windows' && d.kind === '绿色版'),
+  linux: site.downloads.find((d) => d.platform === 'Linux'),
+  macArm: site.downloads.find((d) => d.platform === 'macOS' && d.arch.includes('arm64')),
+  macX64: site.downloads.find((d) => d.platform === 'macOS' && d.arch.includes('x64')),
+  android: site.downloads.find((d) => d.platform === 'Android' && d.kind === 'APK 直装'),
+};
+---
+
+<BaseLayout pageKey="home" locale={locale} faq={copy.faq.items}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{heroEyebrow}</span>
+      <h1>{copy.hero.title}</h1>
+      <p class="lead">{copy.hero.lead}</p>
+      <p class="slogan-en">{copy.hero.slogan}</p>
+      <div class="hero-actions">
+        <a id="heroDownload" class="btn btn-primary" href={routeHref('download', locale)} data-ua-template={copy.uaTemplate}>{copy.hero.download}</a>
+        <a class="btn btn-ghost" href="#features">{copy.hero.features}</a>
+      </div>
+      <p class="hero-meta">{copy.hero.meta}</p>
+      <figure class="hero-shot">
+        <img src={withBase('/screenshots/plc-client.png')} alt={copy.hero.imageAlt} width="2560" height="1549" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.pain.heading}</h2>
+        <p>{copy.pain.intro}</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>{copy.pain.traditionalTitle}</h3>
+          <ul class="vs-list">
+            {copy.pain.traditional.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <h3>{copy.pain.deviceTitle}</h3>
+          <ul class="ok-list">
+            {copy.pain.device.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.features.heading}</h2>
+        <p>{copy.features.intro}</p>
+      </div>
+      <div class="grid-3">
+        {copy.features.cards.map((card) => (
+          <article class="card feature-card">
+            <span class:list={['badge', card.badgeClass]}>{card.badge}</span>
+            <h3>{card.title}</h3>
+            <ul>
+              {card.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="cap">{card.caption}</p>
+            <p class="card-link"><a href={routeHref(card.page, locale)}>{card.linkLabel} →</a></p>
+          </article>
+        ))}
+      </div>
+      <div class="shot-row" style="margin-top:26px">
+        <figure class="shot">
+          <img src={withBase('/screenshots/socket-session.png')} alt={copy.features.shotAlts[0]} width="2560" height="1549" loading="lazy" />
+        </figure>
+        <figure class="shot">
+          <img src={withBase('/screenshots/serial-debug.png')} alt={copy.features.shotAlts[1]} width="2560" height="1549" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulator" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.simulator.heading}</h2>
+        <p>{copy.simulator.intro}</p>
+      </div>
+      <figure class="shot">
+        <img src={withBase('/screenshots/simulator.png')} alt={copy.simulator.imageAlt} width="2560" height="1549" loading="lazy" />
+        <figcaption>{copy.simulator.caption}</figcaption>
+      </figure>
+      <div class="grid-3" style="margin-top:26px">
+        {copy.simulator.cards.map((card) => (
+          <div class="card">
+            <h3>{card.title}</h3>
+            <p class="muted">{card.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="table-scroll" style="margin-top:26px" role="region" aria-label={copy.simulator.tableAria}>
+        <table>
+          <thead>
+            <tr>{copy.simulator.tableHead.map((heading) => <th>{heading}</th>)}</tr>
+          </thead>
+          <tbody>
+            {copy.simulator.tableRows.map((row) => (
+              <tr>{row.cells.map((cell) => <td class={cell.mono ? 'mono' : undefined}>{cell.text}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">{copy.simulator.note}</p>
+      <p style="margin-top:18px"><a class="btn btn-ghost btn-sm" href={routeHref('plcSimulator', locale)}>{copy.simulator.linkLabel} →</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.monitor.heading}</h2>
+        <p>{copy.monitor.intro}</p>
+      </div>
+      <figure class="shot">
+        <img src={withBase('/screenshots/monitor.png')} alt={copy.monitor.imageAlt} width="2560" height="1549" loading="lazy" />
+        <figcaption>{copy.monitor.caption}</figcaption>
+      </figure>
+      <p style="margin-top:18px"><a class="btn btn-ghost btn-sm" href={routeHref('modbus', locale)}>{copy.monitor.linkLabel} →</a></p>
+    </div>
+  </section>
+
+  <section id="platforms" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.platforms.heading}</h2>
+        <p>{copy.platforms.intro}</p>
+      </div>
+      <div class="platform-tabs">
+        {copy.platforms.panels.map((panel, index) => (
+          <input class="pf-input" type="radio" name="pf-platform" id={`pf-${panel.id}`} checked={index === 0} />
+        ))}
+        <div class="pf-head" role="tablist" aria-label={copy.platforms.aria}>
+          {copy.platforms.panels.map((panel) => (
+            <label class="pf-tab" for={`pf-${panel.id}`} role="tab">{panel.tabLabel}</label>
+          ))}
+        </div>
+        <div class="pf-panels">
+          {copy.platforms.panels.map((panel) => (
+            <div class={`tab-panel panel-${panel.id}`}>
+              <div class="grid-2">
+                <div class="card" style={!panel.image ? 'max-width:560px;margin:0 auto;text-align:center' : undefined}>
+                  <span class:list={['badge', panel.badgeClass]}>{panel.badge}</span>
+                  <h3>{panel.title}</h3>
+                  <p class="muted">{panel.text}</p>
+                  {panel.items.length > 0 && <ul>{panel.items.map((item) => <li>{item}</li>)}</ul>}
+                  {panel.actions.length > 0 && (
+                    <div class="hero-actions" style="justify-content:flex-start;margin-top:20px">
+                      {panel.actions.map((action) => {
+                        const download = action.download ? downloads[action.download] : undefined;
+                        const href = download?.url ?? (action.page ? routeHref(action.page, locale) : undefined);
+                        return download || action.page ? (
+                          <a class={`btn btn-${action.style} btn-sm`} href={href}>{action.label}</a>
+                        ) : null;
+                      })}
+                    </div>
+                  )}
+                </div>
+                {panel.image && (
+                  <figure class={panel.phone ? 'shot phone-shot' : 'shot'} style={panel.phone ? 'max-width:min(260px,100%);margin:0 auto' : undefined}>
+                    <img src={withBase(panel.image)} alt={panel.imageAlt ?? panel.title} width={panel.phone ? '1080' : '2560'} height={panel.phone ? '2400' : '1600'} loading="lazy" />
+                  </figure>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="small" style="margin-top:18px">
+        {copy.platforms.notePrefix}<a href={routeHref('download', locale)}>{copy.platforms.noteLink}</a>{copy.platforms.noteSuffix}
+      </p>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.types.heading}</h2>
+        <p>{copy.types.intro}</p>
+      </div>
+      <div class="grid-2">
+        <div class="table-scroll" role="region" aria-label={copy.types.dataAria}>
+          <table>
+            <thead><tr>{copy.types.dataHead.map((heading) => <th>{heading}</th>)}</tr></thead>
+            <tbody>
+              {copy.types.dataRows.map((row) => (
+                <tr>{row.cells.map((cell) => <td class={cell.mono ? 'mono' : undefined}>{cell.text}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll" role="region" aria-label={copy.types.functionAria}>
+          <table>
+            <thead><tr>{copy.types.functionHead.map((heading) => <th>{heading}</th>)}</tr></thead>
+            <tbody>
+              {copy.types.functionRows.map((row) => (
+                <tr>{row.cells.map((cell) => <td class={cell.mono ? 'mono' : undefined}>{cell.text}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.workflow.heading}</h2>
+        <p>{copy.workflow.intro}</p>
+      </div>
+      <div class="steps">
+        {copy.workflow.steps.map((step, index) => (
+          <div class="card">
+            <div class="step-num">{index + 1}</div>
+            <h3>{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{copy.faq.heading}</h2>
+      </div>
+      {copy.faq.items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.paragraphs[0]}</p>
+          {item.code && <pre class="faq-cmd">{item.code}</pre>}
+          {item.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>{ctaHeading}</h2>
+        <p class="muted" style="max-width:660px;margin:0 auto">{copy.cta.text}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={routeHref('download', locale)}>{copy.cta.download}</a>
+          <a class="btn btn-ghost" href={site.releasesUrl} target="_blank" rel="noopener">{copy.cta.releases}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const el = document.getElementById('heroDownload');
+      if (!el) return;
+      const template = el.getAttribute('data-ua-template');
+      if (!template) return;
+      const ua = navigator.userAgent;
+      let platform = '';
+      if (/Android/.test(ua)) platform = 'Android';
+      else if (/Windows/.test(ua)) platform = 'Windows';
+      else if (/Macintosh|Mac OS X/.test(ua)) platform = 'macOS';
+      else if (/Linux/.test(ua)) platform = 'Linux';
+      if (platform) el.textContent = template.replace('{platform}', platform);
+    })();
+  </script>
+</BaseLayout>

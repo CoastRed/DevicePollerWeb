@@ -16,7 +16,12 @@
       "kind": "安装包",
       "file": "DevicePoller-win-x64-Setup.exe",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-win-x64-Setup.exe",
-      "desc": "按用户安装，无需管理员权限，创建桌面与开始菜单快捷方式"
+      "desc": "按用户安装，无需管理员权限，创建桌面与开始菜单快捷方式",
+      "groupEn": "Desktop",
+      "kindEn": "Installer",
+      "archEn": "x64",
+      "descEn": "Per-user installation with no administrator rights; creates desktop and Start menu shortcuts.",
+      "platformEn": "Windows"
     },
     {
       "group": "桌面端",
@@ -25,7 +30,12 @@
       "kind": "绿色版",
       "file": "DevicePoller-win-x64-Portable.zip",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-win-x64-Portable.zip",
-      "desc": "解压到任意目录直接运行，无需安装"
+      "desc": "解压到任意目录直接运行，无需安装",
+      "groupEn": "Desktop",
+      "kindEn": "Portable",
+      "archEn": "x64",
+      "descEn": "Extract to any folder and run directly without installation.",
+      "platformEn": "Windows"
     },
     {
       "group": "桌面端",
@@ -34,7 +44,12 @@
       "kind": "AppImage",
       "file": "DevicePoller-linux-x64.AppImage",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-linux-x64.AppImage",
-      "desc": "chmod +x 赋予执行权限后直接运行"
+      "desc": "chmod +x 赋予执行权限后直接运行",
+      "groupEn": "Desktop",
+      "kindEn": "AppImage",
+      "archEn": "x64",
+      "descEn": "Make it executable with chmod +x and run directly.",
+      "platformEn": "Linux"
     },
     {
       "group": "桌面端",
@@ -43,7 +58,12 @@
       "kind": "安装包",
       "file": "DevicePoller-osx-arm64-Setup.pkg",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-osx-arm64-Setup.pkg",
-      "desc": "未签名、未公证，首次打开需在系统设置中允许"
+      "desc": "未签名、未公证，首次打开需在系统设置中允许",
+      "groupEn": "Desktop",
+      "kindEn": "Installer",
+      "archEn": "Apple Silicon (arm64)",
+      "descEn": "Unsigned and notarization pending; allow it in System Settings on first launch.",
+      "platformEn": "macOS"
     },
     {
       "group": "桌面端",
@@ -52,7 +72,12 @@
       "kind": "安装包",
       "file": "DevicePoller-osx-x64-Setup.pkg",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-osx-x64-Setup.pkg",
-      "desc": "未签名、未公证，首次打开需在系统设置中允许"
+      "desc": "未签名、未公证，首次打开需在系统设置中允许",
+      "groupEn": "Desktop",
+      "kindEn": "Installer",
+      "archEn": "Intel (x64)",
+      "descEn": "Unsigned and notarization pending; allow it in System Settings on first launch.",
+      "platformEn": "macOS"
     },
     {
       "group": "移动端与浏览器",
@@ -61,7 +86,12 @@
       "kind": "APK 直装",
       "file": "DevicePoller-{version}-android.apk",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-android.apk",
-      "desc": "正式签名通用包，覆盖 64 位与 32 位工控平板，可直接侧载安装"
+      "desc": "正式签名通用包，覆盖 64 位与 32 位工控平板，可直接侧载安装",
+      "groupEn": "Mobile & browser",
+      "kindEn": "APK sideload",
+      "archEn": "arm64 / arm (universal)",
+      "descEn": "Signed universal package covering 64-bit and 32-bit industrial tablets and phones; install by sideloading.",
+      "platformEn": "Android"
     },
     {
       "group": "移动端与浏览器",
@@ -70,7 +100,12 @@
       "kind": "AAB",
       "file": "DevicePoller-{version}-android.aab",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-android.aab",
-      "desc": "应用商店上传格式，与 APK 同一次构建产出"
+      "desc": "应用商店上传格式，与 APK 同一次构建产出",
+      "groupEn": "Mobile & browser",
+      "kindEn": "AAB",
+      "archEn": "arm64 / arm (universal)",
+      "descEn": "App-store upload format produced in the same build as the APK.",
+      "platformEn": "Android"
     },
     {
       "group": "移动端与浏览器",
@@ -79,7 +114,18 @@
       "kind": "静态站点",
       "file": "DevicePoller-{version}-browser.zip",
       "url": "https://github.com/CoastRed/DevicePoller/releases/latest/download/DevicePoller-{version}-browser.zip",
-      "desc": "解压到任意静态服务器即可访问；浏览器端无原生 TCP/UDP 与串口能力，通信调试分组隐藏"
+      "desc": "解压到任意静态服务器即可访问；浏览器端无原生 TCP/UDP 与串口能力，通信调试分组隐藏",
+      "groupEn": "Mobile & browser",
+      "kindEn": "Static site",
+      "archEn": "WebAssembly",
+      "descEn": "Extract to any static web server. Native TCP/UDP and serial I/O are unavailable; communication debugging is hidden.",
+      "platformEn": "Browser"
     }
-  ]
+  ],
+  "taglineEn": "Cross-platform PLC, serial and network commissioning tool",
+  "verification": {
+    "google": "",
+    "bing": "",
+    "baidu": ""
+  }
 }

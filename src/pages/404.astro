@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routeHref } from '../config/routes';
+import { getCommonCopy } from '../i18n/common';
+
+const copy = getCommonCopy('zh').notFound;
+const common = getCommonCopy('zh').common;
+---
+
+<BaseLayout pageKey="home" locale="zh" title={copy.title} description={copy.description} noindex>
+  <section class="hero not-found-page">
+    <div class="wrap">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.heading}</h1>
+      <p class="lead" style="margin:18px auto 0">{copy.text}</p>
+      <p class="lead" lang="en" style="margin:12px auto 0">{copy.englishText}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={routeHref('download', 'zh')}>{copy.download}</a>
+        <a class="btn btn-ghost" href={routeHref('home', 'zh')}>{common.backHome}</a>
+        <a class="btn btn-ghost" lang="en" href={routeHref('home', 'en')}>{copy.englishHome}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
